@@ -10,6 +10,9 @@
     "test": "jest"
   },
   "dependencies": {
+    "@gorhom/bottom-sheet": "^5.2.13",
+    "@hugeicons/core-free-icons": "^4.1.1",
+    "@hugeicons/react": "^1.1.6",
     "@react-native/new-app-screen": "0.85.2",
     "@react-navigation/bottom-tabs": "^7.15.11",
     "@react-navigation/native": "^7.2.2",
@@ -17,13 +20,16 @@
     "react": "19.2.3",
     "react-native": "0.85.2",
     "react-native-geolocation-service": "^5.3.1",
+    "react-native-gesture-handler": "^2.31.2",
     "react-native-maps": "^1.27.2",
     "react-native-permissions": "^5.5.1",
+    "react-native-reanimated": "^4.3.0",
     "react-native-safe-area-context": "^5.7.0",
     "react-native-screens": "^4.24.0",
     "react-native-svg": "^15.15.4",
     "react-native-svg-transformer": "^1.5.3",
-    "react-native-vector-icons": "^10.3.0"
+    "react-native-vector-icons": "^10.3.0",
+    "react-native-worklets": "^0.8.3"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

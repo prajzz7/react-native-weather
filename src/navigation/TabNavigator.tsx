@@ -5,8 +5,11 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 // Dummy screens
 import HomeScreen from '../screens/HomeScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import { Text } from 'react-native-svg';
+import ProfileIcon from '../assets/Customers_icon.svg';
+import WorkflowIcon from '../assets/workflow.svg';
 
-import Ionicons from 'react-native-vector-icons/Ionicons';
+// import Ionicons from 'react-native-vector-icons/Ionicons';
 
 const Tab = createBottomTabNavigator();
 
@@ -22,18 +25,21 @@ export default function TabNavigator() {
           let iconName;
 
           if (route.name === 'Home') {
-            iconName = focused ? 'home' : 'home-outline';
+            // iconName = focused ? 'home' : 'home-outline';
+            return <ProfileIcon width={24} height={24}/>
           } else if (route.name === 'Profile') {
-            iconName = focused ? 'person' : 'person-outline';
+            // iconName = focused ? 'person' : 'person-outline';
+            return <ProfileIcon width={24} height={24}/>
           }
 
-           return (
-            <Ionicons
-              name={iconName}
-              size={24}
-              color={color}
-            />
-          );
+          //  return (
+          //   <Ionicons
+          //     name={iconName}
+          //     size={24}
+          //     color={color}
+          //   />
+          // );
+          return <Text>All</Text>
         },
 
         tabBarActiveTintColor: '#007AFF',
