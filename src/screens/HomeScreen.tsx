@@ -9,6 +9,7 @@ import {
   ImageBackground,
 } from 'react-native';
 import CustomBottomSheet from '../components/CustomBottomSheet';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 export default function HomeScreen() {
   const handleGetLocation = async () => {
@@ -21,7 +22,8 @@ export default function HomeScreen() {
   };
 
   return (
-    <View>
+
+    <View style={{flex: 1}}>
       <ImageBackground
       source={require('../assets/weather-bg.jpg')}
         // source={{ uri: 'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17' }} // Placeholder for testing

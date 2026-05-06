@@ -1,10 +1,8 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   BottomSheetModal,
   BottomSheetView,
-  BottomSheetModalProvider,
 } from '@gorhom/bottom-sheet';
 
 const CustomBottomSheet = () => {
@@ -21,37 +19,50 @@ const CustomBottomSheet = () => {
 
   // renders
   return (
-      <GestureHandlerRootView style={styles.container}>
-        <BottomSheetModalProvider>
-          <Button
-            onPress={handlePresentModalPress}
-            title="Present Modal"
-            color="black"
-          />
-          <BottomSheetModal
-            ref={bottomSheetModalRef}
-            onChange={handleSheetChanges}
-          >
-            <BottomSheetView style={styles.contentContainer}>
-              <Text>Awesome 🎉</Text>
-            </BottomSheetView>
-        </BottomSheetModal>
-        </BottomSheetModalProvider>
-    </GestureHandlerRootView>
+    <>
+      <View style={styles.triggerContainer}>
+        <Button
+          onPress={handlePresentModalPress}
+          title="Present Modal"
+          color="black"
+        />
+      </View>
+      <BottomSheetModal
+        ref={bottomSheetModalRef}
+        onChange={handleSheetChanges}
+        snapPoints={['35%', '90%']}
+        index={1}
+        backgroundStyle={styles.sheetBackground}
+        handleIndicatorStyle={styles.handleIndicator}
+      >
+        <BottomSheetView style={styles.contentContainer}>
+          <Text>Awesome 🎉</Text>
+        </BottomSheetView>
+      </BottomSheetModal>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-    justifyContent: 'center',
-    backgroundColor: 'grey',
+  triggerContainer: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 120,
+    zIndex: 10,
   },
   contentContainer: {
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
   },
+  sheetBackground: {
+    backgroundColor: '#ffffff',
+  },
+  handleIndicator: {
+    backgroundColor: '#9ca3af',
+  }
 });
 
 export default CustomBottomSheet;

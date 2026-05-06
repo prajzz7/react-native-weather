@@ -5,31 +5,34 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar, StyleSheet, useColorScheme } from 'react-native';
 import {
   SafeAreaProvider,
   SafeAreaView,
 } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import TabNavigator from './src/navigation/TabNavigator';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
-      
+    <GestureHandlerRootView style={styles.root}>
+          <BottomSheetModalProvider>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.safeArea}>
           <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-          {/* <AppContent /> */}
           <NavigationContainer>
             <StatusBar barStyle="dark-content" />
             <TabNavigator />
           </NavigationContainer>
-      </SafeAreaView>
-    </SafeAreaProvider>
+        </SafeAreaView>
+      </SafeAreaProvider>
+      </BottomSheetModalProvider>
+    </GestureHandlerRootView>
   );
 }
 
@@ -47,6 +50,13 @@ function App() {
 // }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+    backgroundColor: 'black',
+  },
   container: {
     flex: 1,
   },
